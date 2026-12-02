@@ -309,7 +309,7 @@ function Modal({ kind, close }: { kind: ModalKind; close: () => void }) {
                       <option>Lomas del Mirador</option>
                       <option>Rafael Castillo</option>
                       <option>Ramos Mejía</option>
-                      <option SanJusto="true">San Justo</option>
+                      <option>San Justo</option>
                       <option>Tapiales</option>
                       <option>Villa Madero</option>
                       <option>Villa Luzuriaga</option>
