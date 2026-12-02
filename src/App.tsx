@@ -161,7 +161,7 @@ const neighborhoodBusinesses = [
 function Brand({ compact = false }: { compact?: boolean }) {
   return (
     <div className={`brand ${compact ? 'brand-compact' : ''}`}>
-      <img src="/estrella-federal.webp" alt="Estrella Federal" />
+      <img src="/estrella-federal.png" alt="Estrella Federal" />
       <div>
         <strong>PM</strong>
         <span>LA ORGANIZACIÓN VENCE AL TIEMPO</span>
