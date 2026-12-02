@@ -21,6 +21,7 @@ import {
   Store,
   Search,
   Tag,
+  Clock,
 } from 'lucide-react';
 
 type ModalKind = 'join' | 'report' | 'login' | 'news' | null;
@@ -104,57 +105,57 @@ const neighborhoodBusinesses = [
     name: 'Verdulería La Esquina',
     category: 'Verdulería',
     area: 'Rafael Castillo',
-    offer: 'Frutas y verduras de estación',
-    badge: 'Comercio adherido',
+    address: 'Dirección pendiente de confirmar · Rafael Castillo',
+    hours: 'Lun. a sáb. · 8:00 a 20:00',
   },
   {
     name: 'Almacén Don José',
     category: 'Almacén',
     area: 'San Justo',
-    offer: 'Almacén y productos de primera necesidad',
-    badge: 'Comercio adherido',
+    address: 'Dirección pendiente de confirmar · San Justo',
+    hours: 'Todos los días · 8:00 a 21:00',
   },
   {
     name: 'Kiosco 24 Horas',
     category: 'Kiosco',
     area: 'González Catán',
-    offer: 'Kiosco y artículos varios',
-    badge: 'Nuevo',
+    address: 'Dirección pendiente de confirmar · González Catán',
+    hours: 'Todos los días · 24 horas',
   },
   {
     name: 'Carnicería El Resero',
     category: 'Carnicería',
     area: 'Isidro Casanova',
-    offer: 'Carnes y cortes seleccionados',
-    badge: 'Comercio adherido',
+    address: 'Dirección pendiente de confirmar · Isidro Casanova',
+    hours: 'Lun. a sáb. · 8:00 a 13:00 y 16:30 a 20:00',
   },
   {
     name: 'Granja La Familia',
     category: 'Granja',
     area: 'Rafael Castillo',
-    offer: 'Pollo, huevos y productos de granja',
-    badge: 'Comercio adherido',
+    address: 'Dirección pendiente de confirmar · Rafael Castillo',
+    hours: 'Lun. a sáb. · 8:30 a 19:30',
   },
   {
     name: 'Panadería del Barrio',
     category: 'Panadería',
     area: 'Villa Luzuriaga',
-    offer: 'Panificados y cosas ricas',
-    badge: 'Nuevo',
+    address: 'Dirección pendiente de confirmar · Villa Luzuriaga',
+    hours: 'Todos los días · 7:00 a 20:00',
   },
   {
     name: 'Supermercado Central',
     category: 'Supermercado',
     area: 'Gregorio de Laferrere',
-    offer: 'Compras para todos los días',
-    badge: 'Comercio adherido',
+    address: 'Dirección pendiente de confirmar · Gregorio de Laferrere',
+    hours: 'Todos los días · 8:00 a 22:00',
   },
   {
     name: 'Farmacia del Centro',
     category: 'Farmacia',
     area: 'Ramos Mejía',
-    offer: 'Perfumería y farmacia',
-    badge: 'Comercio adherido',
+    address: 'Dirección pendiente de confirmar · Ramos Mejía',
+    hours: 'Lun. a sáb. · 8:00 a 20:00',
   },
 ];
 
@@ -866,32 +867,30 @@ function App() {
                 <article className="business-card" key={b.name}>
                   <div className={`business-placeholder business-art-${i % 4}`}>
                     <Store size={27} />
-                    <span>{b.category}</span>
+                    <span>{b.name}</span>
                   </div>
 
                   <div className="business-copy">
                     <div className="business-meta">
                       <span className="eyebrow">{b.category}</span>
-                      <span className="business-badge">{b.badge}</span>
                     </div>
 
                     <h3>{b.name}</h3>
-                    <p>
-                      <MapPin size={13} />
-                      {b.area}
-                    </p>
-
-                    <div className="business-offer">
-                      <Tag size={13} />
-                      {b.offer}
-                    </div>
-
-                    <button
-                      className="business-detail"
-                      onClick={() => setModal('join')}
+                    <a
+                      className="business-info-line business-map-link"
+                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${b.name}, ${b.area}, La Matanza, Buenos Aires`)}`}
+                      target="_blank"
+                      rel="noreferrer"
                     >
-                      Consultar comercio <ArrowUpRight size={15} />
-                    </button>
+                      <MapPin size={15} />
+                      <span>{b.address}</span>
+                      <ArrowUpRight size={14} />
+                    </a>
+
+                    <div className="business-info-line business-hours">
+                      <Clock size={15} />
+                      <span>{b.hours}</span>
+                    </div>
                   </div>
                 </article>
               ))}
