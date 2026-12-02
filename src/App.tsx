@@ -281,30 +281,67 @@ function Modal({ kind, close }: { kind: ModalKind; close: () => void }) {
             </p>
 
             <div className="form-grid">
-              <label>
-                Nombre y apellido
-                <input placeholder="Cómo te llamás" />
-              </label>
-
-              <label>
-                Teléfono o email
-                <input placeholder="Un medio de contacto" />
-              </label>
-
-              <label>
-                Localidad
-                <select defaultValue="">
-                  <option value="" disabled>
-                    Seleccionar localidad
-                  </option>
-                  <option>Rafael Castillo</option>
-                  <option>González Catán</option>
-                  <option>San Justo</option>
-                  <option>Isidro Casanova</option>
-                  <option>Virrey del Pino</option>
-                  <option>Otra</option>
-                </select>
-              </label>
+              {kind === 'join' ? (
+                <>
+                  <label>
+                    Nombre
+                    <input required placeholder="Tu nombre" autoComplete="given-name" />
+                  </label>
+                  <label>
+                    Apellido
+                    <input required placeholder="Tu apellido" autoComplete="family-name" />
+                  </label>
+                  <label>
+                    Teléfono
+                    <input required type="tel" placeholder="Tu número de teléfono" autoComplete="tel" />
+                  </label>
+                  <label>
+                    Localidad
+                    <select required defaultValue="">
+                      <option value="" disabled>Seleccionar localidad</option>
+                      <option>20 de Junio</option>
+                      <option>Aldo Bonzi</option>
+                      <option>Ciudad Evita</option>
+                      <option>González Catán</option>
+                      <option>Gregorio de Laferrere</option>
+                      <option>Isidro Casanova</option>
+                      <option>La Tablada</option>
+                      <option>Lomas del Mirador</option>
+                      <option>Rafael Castillo</option>
+                      <option>Ramos Mejía</option>
+                      <option SanJusto="true">San Justo</option>
+                      <option>Tapiales</option>
+                      <option>Villa Madero</option>
+                      <option>Villa Luzuriaga</option>
+                      <option>Virrey del Pino</option>
+                      <option>Otra</option>
+                    </select>
+                  </label>
+                </>
+              ) : (
+                <>
+                  <label>
+                    Nombre y apellido
+                    <input required placeholder="Cómo te llamás" />
+                  </label>
+                  <label>
+                    Teléfono o email
+                    <input required placeholder="Un medio de contacto" />
+                  </label>
+                  <label>
+                    Localidad
+                    <select defaultValue="" required>
+                      <option value="" disabled>Seleccionar localidad</option>
+                      <option>Rafael Castillo</option>
+                      <option>González Catán</option>
+                      <option>San Justo</option>
+                      <option>Isidro Casanova</option>
+                      <option>Virrey del Pino</option>
+                      <option>Otra</option>
+                    </select>
+                  </label>
+                </>
+              )}
 
               {kind === 'report' && (
                 <>
@@ -484,13 +521,22 @@ function App() {
             <Brand />
           </a>
 
-          <button
-            className="button button-login header-login"
-            onClick={() => setModal('login')}
-          >
-            <LockKeyhole size={16} />
-            Ingreso
-          </button>
+          <div className="header-actions">
+            <button
+              className="button button-collaborate"
+              onClick={() => setModal('join')}
+            >
+              Quiero colaborar
+              <ArrowUpRight size={16} />
+            </button>
+            <button
+              className="button button-login header-login"
+              onClick={() => setModal('login')}
+            >
+              <LockKeyhole size={16} />
+              Ingreso
+            </button>
+          </div>
         </div>
       </header>
 
