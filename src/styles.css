@@ -2269,6 +2269,7 @@ body {
   transform: translateX(5px);
 }
 /* Los enlaces abren rutas independientes y muestran solo su página */
+body[data-page="inicio"] main > section:not(.hero-gallery) { display: none; }
 body[data-page="actividades"] .hero,
 body[data-page="territorio"] .hero,
 body[data-page="novedades"] .hero,
