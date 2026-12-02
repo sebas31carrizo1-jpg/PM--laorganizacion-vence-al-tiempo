@@ -2813,3 +2813,18 @@ body[data-page="negocios"] #negocios { min-height:calc(100vh - 88px); padding-to
 .management-notice{display:flex}
 @media(max-width:850px){.management-layout{grid-template-columns:1fr}.management-sidebar{padding:10px;display:flex;flex-direction:row;overflow:auto;border-right:0;border-bottom:1px solid #e8e3e4}.management-menu-label,.management-demo-tag{display:none}.management-sidebar>button{white-space:nowrap;flex:0 0 auto;font-size:10px}.management-sidebar>button svg{display:none}.management-content{padding:20px 14px}.management-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.management-columns,.management-workspace{grid-template-columns:1fr}.management-heading{align-items:flex-start;flex-direction:column}.management-topbar{padding:0 14px}.management-account>div{display:none}}
 @media(max-width:480px){.management-brand img{width:34px;height:34px}.management-brand b{font-size:13px}.management-account{font-size:10px}.management-card{padding:14px}.management-flow{display:grid;grid-template-columns:1fr}.management-flow i{display:none}.management-person-row{flex-wrap:wrap}.management-person-row select{max-width:100%;width:100%}.management-date{align-self:flex-start}}
+
+
+/* Ficha de comercios: datos útiles y acceso directo a Maps */
+.business-placeholder{min-height:135px!important;height:135px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;text-align:center}
+.business-placeholder span{font-size:14px;font-weight:800;letter-spacing:.04em;line-height:1.25;max-width:100%}
+.business-copy{display:flex;flex-direction:column;gap:12px}
+.business-copy h3{margin:0!important}
+.business-info-line{display:flex;align-items:flex-start;gap:9px;font-size:13px;line-height:1.5;color:#b9afb4}
+.business-info-line svg{flex:0 0 16px;margin-top:2px;color:#c52b52}
+.business-map-link{color:#e5dce0;text-decoration:none}
+.business-map-link span{flex:1}
+.business-map-link:hover{text-decoration:underline;color:#fff}
+.business-hours{padding-top:10px;border-top:1px solid rgba(255,255,255,.12)}
+.business-hours svg{color:#c58a9b}
+@media(max-width:600px){.business-placeholder{height:110px!important;min-height:110px!important}.business-copy{gap:10px}.business-info-line{font-size:11px}}
