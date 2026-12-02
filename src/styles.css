@@ -2424,3 +2424,167 @@ body[data-page="negocios"] #negocios { min-height:calc(100vh - 88px); padding-to
     letter-spacing: .12em;
   }
 }
+
+
+/* PORTADA · composición visual más limpia y contemporánea */
+.hero-gallery {
+  min-height: min(880px, calc(100svh - 76px));
+  background: #f4eff0;
+  isolation: isolate;
+}
+.hero-photo-strip {
+  inset: 14px;
+  gap: 10px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.hero-photo {
+  height: 100%;
+  border: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #261a20;
+  box-shadow: 0 14px 38px rgba(31, 10, 20, .14);
+}
+.hero-photo img {
+  object-fit: cover;
+  object-position: center 22%;
+  filter: saturate(1.38) contrast(1.08) brightness(1.02);
+  transform: scale(1.015);
+  transition: transform 1.2s ease, filter 1.2s ease;
+}
+.hero-photo:hover img {
+  transform: scale(1.055);
+  filter: saturate(1.48) contrast(1.1) brightness(1.03);
+}
+.hero-gallery-shade {
+  inset: 14px;
+  border-radius: 18px;
+  background:
+    linear-gradient(90deg, rgba(255,255,255,.72) 0%, rgba(255,255,255,.48) 52%, rgba(255,255,255,.28) 100%),
+    linear-gradient(0deg, rgba(255,255,255,.52) 0%, rgba(255,255,255,.04) 58%);
+  pointer-events: none;
+}
+.hero-gallery-content {
+  width: min(1320px, calc(100% - 88px));
+  min-height: min(880px, calc(100svh - 76px));
+  padding: clamp(44px, 6vh, 76px) 0 38px;
+  gap: 34px;
+}
+.hero-gallery-title {
+  max-width: 860px;
+  padding: clamp(18px, 2.5vw, 30px);
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 20px;
+  background: rgba(255,255,255,.38);
+  box-shadow: 0 12px 44px rgba(47, 19, 31, .08);
+  backdrop-filter: blur(9px);
+}
+.hero-gallery-title h1 {
+  font-size: clamp(44px, 6.3vw, 82px);
+  line-height: .98;
+  letter-spacing: -.06em;
+  margin: 18px 0 12px;
+}
+.hero-gallery-title .hero-tagline {
+  margin-bottom: 10px;
+  font-size: clamp(12px, 1.15vw, 15px);
+  letter-spacing: .18em;
+}
+.hero-gallery-title p:not(.hero-tagline) {
+  max-width: 620px;
+  margin-bottom: 0;
+  font-size: clamp(14px, 1.25vw, 17px);
+}
+.hero-gallery .hero-nav-cards {
+  gap: 12px;
+}
+.hero-gallery .hero-nav-cards a {
+  min-height: 62px;
+  padding: 15px 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(111, 35, 61, .22);
+  background: rgba(255,255,255,.88);
+  box-shadow: 0 8px 24px rgba(40, 15, 26, .12);
+  backdrop-filter: blur(14px);
+  transition: transform .22s ease, box-shadow .22s ease, background .22s ease;
+}
+.hero-gallery .hero-nav-cards a:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(40, 15, 26, .18);
+  background: #fff;
+}
+@media (max-width: 760px) {
+  .hero-gallery {
+    min-height: calc(100svh - 76px);
+  }
+  .hero-photo-strip {
+    inset: 8px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .hero-photo {
+    border-radius: 14px;
+  }
+  .hero-photo img {
+    object-position: center 18%;
+  }
+  .hero-gallery-shade {
+    inset: 8px;
+    border-radius: 14px;
+    background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,.62) 50%, rgba(255,255,255,.78));
+  }
+  .hero-gallery-content {
+    width: calc(100% - 36px);
+    min-height: calc(100svh - 76px);
+    padding: 8vh 0 22px;
+    gap: 22px;
+  }
+  .hero-gallery-title {
+    padding: 18px;
+    margin-top: auto;
+    margin-bottom: auto;
+    border-radius: 16px;
+    background: rgba(255,255,255,.68);
+    backdrop-filter: blur(12px);
+  }
+  .hero-gallery-title h1 {
+    font-size: clamp(38px, 9.5vw, 56px);
+    line-height: 1;
+  }
+  .hero-gallery .hero-nav-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .hero-gallery .hero-nav-cards a {
+    min-height: 54px;
+    padding: 11px 12px;
+    border-radius: 10px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 420px) {
+  .hero-gallery-content {
+    padding-top: 7vh;
+    padding-bottom: 18px;
+  }
+  .hero-gallery-title {
+    padding: 15px;
+  }
+  .hero-gallery-title h1 {
+    font-size: clamp(34px, 9vw, 42px);
+  }
+  .hero-gallery .hero-nav-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hero-gallery .hero-nav-cards a {
+    min-height: 50px;
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo img,
+  .hero-gallery .hero-nav-cards a {
+    transition: none;
+  }
+}
