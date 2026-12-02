@@ -173,8 +173,12 @@ function Brand({ compact = false }: { compact?: boolean }) {
 function Modal({ kind, close }: { kind: ModalKind; close: () => void }) {
   const [role, setRole] = useState<Role>('Administrador general');
   const [sent, setSent] = useState(false);
+  const [demoEntered, setDemoEntered] = useState(false);
 
   if (!kind) return null;
+  if (kind === 'login' && demoEntered) {
+    return <DemoDashboard role={role} onExit={() => { setDemoEntered(false); close(); }} />;
+  }
 
   const title =
     kind === 'join'
@@ -238,26 +242,19 @@ function Modal({ kind, close }: { kind: ModalKind; close: () => void }) {
               ))}
             </div>
 
-            <label>
-              Correo electrónico
-              <input type="email" placeholder="Tu correo electrónico" />
-            </label>
-
-            <label>
-              Contraseña
-              <input type="password" placeholder="Tu contraseña" />
-            </label>
-
-            <button
-              className="button button-primary full"
-              onClick={() => setSent(true)}
-            >
+            <div className="demo-login-note">
+              <ShieldCheck size={19} />
+              <div>
+                <b>Modo demostración</b>
+                <span>Entrá sin usuario ni contraseña para recorrer las pantallas de ejemplo.</span>
+              </div>
+            </div>
+            <button className="button button-primary full" onClick={() => setDemoEntered(true)}>
               <LogIn size={17} />
               Ingresar como {role}
             </button>
-
             <p className="form-note">
-              Acceso de demostración: todavía no está conectado a Supabase.
+              Los datos son ficticios. Esta prueba no envía información ni modifica registros reales.
             </p>
           </>
         ) : kind === 'news' ? (
@@ -405,6 +402,85 @@ function Modal({ kind, close }: { kind: ModalKind; close: () => void }) {
           </>
         )}
       </section>
+    </div>
+  );
+}
+
+
+function DemoDashboard({ role, onExit }: { role: Role; onExit: () => void }) {
+  const admin = role === 'Administrador general';
+  const adminMenu = ['Panel general', 'Problemáticas', 'Colaboradores', 'Publicaciones y fotos', 'Actividades'];
+  const responsibleMenu = ['Mi territorio', 'Problemáticas asignadas', 'Colaboradores', 'Publicaciones'];
+  const menu = admin ? adminMenu : responsibleMenu;
+  const [active, setActive] = useState(menu[0]);
+  const [selected, setSelected] = useState('Agua acumulada y zanja obstruida');
+  const [assigned, setAssigned] = useState(false);
+  const [status, setStatus] = useState('Pendiente');
+  const [notice, setNotice] = useState('');
+  const [postTitle, setPostTitle] = useState('Jornada comunitaria en el barrio');
+  const [postText, setPostText] = useState('Encuentro vecinal y actividades para toda la familia.');
+  const [postImage, setPostImage] = useState('Foto de actividad comunitaria');
+  const cases = [
+    { title: 'Agua acumulada y zanja obstruida', person: 'María López', phone: '11 4567-2381', area: 'Rafael Castillo', circuit: 'Circuito  sj 3', type: 'Problemática barrial', date: '02/12/2026', description: 'Se acumula agua frente a varias viviendas y la zanja está tapada. Los vecinos solicitan que se pueda gestionar una limpieza.', status: 'Pendiente' },
+    { title: 'Luminaria sin funcionar', person: 'Jorge Fernández', phone: '11 6123-9087', area: 'González Catán', circuit: 'Circuito  sj 5', type: 'Infraestructura', date: '02/12/2026', description: 'La luminaria de la esquina está apagada hace varios días. Es una zona muy transitada por vecinos.', status: 'Derivada' },
+    { title: 'Solicitud de orientación social', person: 'Carolina Pérez', phone: '11 3982-1140', area: 'San Justo', circuit: 'Circuito sj 1', type: 'Pedido de ayuda', date: '01/12/2026', description: 'Solicita orientación para acceder a recursos y acompañamiento para su familia.', status: 'En seguimiento' },
+  ];
+  const collaborators = [
+    { name: 'Lucía Ramírez', phone: '11 4432-1098', area: 'Rafael Castillo', interest: 'Actividades comunitarias', date: '02/12/2026' },
+    { name: 'Pablo Gómez', phone: '11 5211-7760', area: 'González Catán', interest: 'Comunicación y cultura', date: '01/12/2026' },
+    { name: 'Sofía Benítez', phone: '11 6022-3410', area: 'San Justo', interest: 'Salud y solidaridad', date: '30/11/2026' },
+  ];
+  const visibleCases = admin ? cases : cases.filter((c) => c.area === 'Rafael Castillo' || c.area === 'González Catán');
+  const currentCase = visibleCases.find((c) => c.title === selected) || visibleCases[0];
+
+  const heading = active === 'Panel general' ? 'Resumen de gestión' : active;
+  return (
+    <div className="management-app">
+      <header className="management-topbar">
+        <div className="management-brand"><img src="/estrella-federal.png" alt="" /><div><b>PM · LA MATANZA</b><small>GESTIÓN TERRITORIAL</small></div></div>
+        <div className="management-account"><span className="management-avatar">{admin ? 'AG' : 'RT'}</span><div><b>{role}</b><small>{admin ? 'Acceso general' : 'Territorio asignado'}</small></div><button onClick={onExit}>Salir</button></div>
+      </header>
+      <div className="management-layout">
+        <aside className="management-sidebar">
+          <span className="management-menu-label">MENÚ</span>
+          {menu.map((item) => <button key={item} className={active === item ? 'active' : ''} onClick={() => { setActive(item); setNotice(''); }}><span>{item === 'Panel general' || item === 'Mi territorio' ? '▦' : item.toLowerCase().includes('problem') ? '!' : item.toLowerCase().includes('colaborador') ? '♧' : item.toLowerCase().includes('public') || item.toLowerCase().includes('foto') ? '▧' : '＋'}</span>{item}<ChevronRight size={15}/></button>)}
+          <div className="management-demo-tag">MODO DEMOSTRACIÓN <small>Información ficticia para presentación</small></div>
+        </aside>
+        <main className="management-content">
+          <div className="management-breadcrumb">PM / {admin ? 'Administración general' : 'Responsable territorial'} / {heading}</div>
+          <div className="management-heading"><div><span className="eyebrow">{admin ? 'CENTRO DE GESTIÓN' : 'MI TERRITORIO'}</span><h1>{heading}</h1><p>{admin ? 'Recibí, organizá y derivá las solicitudes de los vecinos.' : 'Consultá lo que te derivaron y acompañá a los vecinos de tu zona.'}</p></div><span className="management-date">02 DIC 2026</span></div>
+          {notice && <div className="management-notice"><CheckCircle2 size={17}/>{notice}</div>}
+
+          {(active === 'Panel general' || active === 'Mi territorio') && <>
+            <div className="management-stats">
+              <article><span>PROBLEMÁTICAS</span><b>{admin ? '24' : '8'}</b><small>Solicitudes recibidas</small></article>
+              <article><span>COLABORADORES</span><b>{admin ? '37' : '12'}</b><small>Personas registradas</small></article>
+              <article><span>EN SEGUIMIENTO</span><b>{admin ? '9' : '4'}</b><small>Casos en gestión</small></article>
+              <article><span>PUBLICACIONES</span><b>{admin ? '16' : '5'}</b><small>En el sitio web</small></article>
+            </div>
+            <div className="management-columns">
+              <section className="management-card"><div className="management-card-head"><div><b>Últimas problemáticas</b><small>Solicitudes vecinales recientes</small></div><button onClick={() => setActive(admin ? 'Problemáticas' : 'Problemáticas asignadas')}>Ver todas →</button></div>
+                {visibleCases.slice(0,3).map(c => <button className="management-list-row" key={c.title} onClick={() => {setSelected(c.title);setActive(admin ? 'Problemáticas' : 'Problemáticas asignadas');}}><span className="management-list-icon">!</span><span><b>{c.title}</b><small>{c.person} · {c.area}</small></span><em>{c.status}</em></button>)}
+              </section>
+              <section className="management-card"><div className="management-card-head"><div><b>Nuevos colaboradores</b><small>Personas que quieren sumarse</small></div><button onClick={() => setActive('Colaboradores')}>Ver todas →</button></div>
+                {collaborators.slice(0,3).map(c => <div className="management-list-row" key={c.name}><span className="management-list-icon people">＋</span><span><b>{c.name}</b><small>{c.area} · {c.interest}</small></span><em>Nuevo</em></div>)}
+              </section>
+            </div>
+            <section className="management-card"><div className="management-card-head"><div><b>Cómo funciona la derivación</b><small>Flujo de atención territorial</small></div></div><div className="management-flow"><span>1. El vecino envía su solicitud</span><i>→</i><span>2. Administración la revisa</span><i>→</i><span>3. Se deriva al responsable</span><i>→</i><span>4. El responsable hace seguimiento</span></div></section>
+          </>}
+
+          {(active === 'Problemáticas' || active === 'Problemáticas asignadas') && <div className="management-workspace"><section className="management-card management-inbox"><div className="management-card-head"><div><b>{admin ? 'Bandeja de entrada' : 'Solicitudes que me derivaron'}</b><small>{admin ? 'Todas las solicitudes recibidas desde el sitio' : 'Casos asignados a tu territorio'}</small></div><span className="management-count">{visibleCases.length} casos</span></div>{visibleCases.map(c => <button key={c.title} className={'management-case-row ' + (selected === c.title ? 'active' : '')} onClick={() => setSelected(c.title)}><b>{c.title}</b><small>{c.person} · {c.area}</small><span>{c.type} · {c.date}</span></button>)}</section>
+            <section className="management-card management-detail"><div className="management-card-head"><div><b>Ficha de solicitud</b><small>Detalle de la persona y su pedido</small></div><span className="management-status">{currentCase.status}</span></div><span className="management-field-label">PERSONA QUE REALIZÓ LA SOLICITUD</span><h2>{currentCase.person}</h2><div className="management-detail-grid"><div><small>Teléfono</small><b>{currentCase.phone}</b></div><div><small>Localidad</small><b>{currentCase.area}</b></div><div><small>Circuito / zona</small><b>{currentCase.circuit}</b></div><div><small>Fecha</small><b>{currentCase.date}</b></div><div><small>Tipo</small><b>{currentCase.type}</b></div></div><div className="management-description"><b>Descripción del problema</b><p>{currentCase.description}</p></div><div className="management-attachment">▧ <span>Adjuntos de ejemplo: fotografía del lugar (si la persona la envió)</span></div>
+              {admin ? <><label className="management-label">Derivar a responsable territorial<select defaultValue="Responsable de Rafael Castillo"><option>Responsable de Rafael Castillo</option><option>Responsable de González Catán</option><option>Responsable de San Justo</option></select></label><label className="management-label">Estado de la solicitud<select value={status} onChange={e=>setStatus(e.target.value)}><option>Pendiente</option><option>Derivada</option><option>En seguimiento</option><option>Resuelta</option></select></label><button className="button button-primary full" onClick={()=>{setAssigned(true);setNotice('Solicitud derivada al responsable territorial (simulación).');}}>Derivar solicitud al responsable</button>{assigned && <small className="management-hint">Derivación simulada: el responsable verá este caso en su bandeja de prueba.</small>}</> : <><label className="management-label">Actualizar estado<select value={status} onChange={e=>setStatus(e.target.value)}><option>Derivada</option><option>En seguimiento</option><option>Esperando respuesta</option><option>Resuelta</option></select></label><label className="management-label">Nota de seguimiento<textarea placeholder="Anotá qué gestión realizaste..." /></label><button className="button button-primary full" onClick={()=>setNotice('Actualización registrada en esta demostración.')}>Guardar seguimiento</button></>}
+            </section></div>}
+
+          {active === 'Colaboradores' && <section className="management-card"><div className="management-card-head"><div><b>{admin ? 'Personas que quieren colaborar' : 'Colaboradores de mi zona'}</b><small>{admin ? 'Solicitudes recibidas desde el formulario público' : 'Personas derivadas a tu territorio'}</small></div><span className="management-count">{collaborators.length} personas</span></div>{collaborators.filter(c=>admin || c.area !== 'San Justo').map(c=><div className="management-person-row" key={c.name}><span className="management-person-avatar">{c.name.split(' ').map(x=>x[0]).join('').slice(0,2)}</span><div><b>{c.name}</b><small>{c.area} · {c.interest}</small><small>{c.phone} · Recibido {c.date}</small></div>{admin && <select defaultValue="Responsable de zona"><option>Responsable de zona</option><option>Responsable de Rafael Castillo</option><option>Responsable de González Catán</option><option>Responsable de San Justo</option></select>}<span className="management-status">Nuevo</span></div>)}</section>}
+
+          {(active === 'Publicaciones y fotos' || active === 'Publicaciones') && <div className="management-workspace"><section className="management-card"><div className="management-card-head"><div><b>Publicaciones del sitio</b><small>{admin ? 'Administrá los contenidos que ve la comunidad' : 'Editá las publicaciones habilitadas para tu territorio'}</small></div><button className="management-add" onClick={()=>setNotice('Se abrió una nueva publicación de ejemplo.')}>＋ Nueva publicación</button></div>{['Jornada comunitaria en el barrio','Operativo de salud y prevención','Mural colectivo y encuentro cultural'].map((p,i)=><div className="management-post-row" key={p}><div className={'management-post-thumb thumb-'+i}>FOTO</div><div><b>{p}</b><small>{['Rafael Castillo','González Catán','San Justo'][i]} · Publicada</small></div><button onClick={()=>{setPostTitle(p);setPostText('Descripción de ejemplo para editar esta publicación.');setPostImage('Fotografía actual de la publicación');setNotice('Publicación seleccionada para editar.');}}>Editar</button></div>)}</section><section className="management-card management-detail"><div className="management-card-head"><div><b>Editar publicación</b><small>Vista previa del editor de contenido</small></div></div><label className="management-label">Título<input value={postTitle} onChange={e=>setPostTitle(e.target.value)}/></label><label className="management-label">Descripción<textarea value={postText} onChange={e=>setPostText(e.target.value)}/></label><label className="management-label">Fotografía<input value={postImage} onChange={e=>setPostImage(e.target.value)}/></label><div className="management-image-preview">▧ {postImage || 'Vista previa de la fotografía'}</div><button className="button button-primary full" onClick={()=>setNotice('Cambios de publicación guardados solo en esta demostración.')}>Guardar cambios</button><small className="management-hint">En la versión final se podrá cargar una imagen desde el teléfono o la computadora.</small></section></div>}
+
+          {active === 'Actividades' && <section className="management-card"><div className="management-card-head"><div><b>Actividades territoriales</b><small>Crear y actualizar actividades que se publican en la web</small></div><button className="management-add" onClick={()=>setNotice('Formulario de nueva actividad (demostración).')}>＋ Nueva actividad</button></div><p className="management-empty">Desde aquí se podrán crear actividades, agregar fecha, localidad, descripción y fotografías.</p></section>}
+        </main>
+      </div>
     </div>
   );
 }
