@@ -445,6 +445,14 @@ function App() {
   const [modal, setModal] = useState<ModalKind>(null);
   const [businessCategory, setBusinessCategory] = useState('Todos');
   const [businessSearch, setBusinessSearch] = useState('');
+  const [photoOffset, setPhotoOffset] = useState(0);
+
+  useEffect(() => {
+    const rotation = window.setInterval(() => {
+      setPhotoOffset((current) => (current + 1) % 4);
+    }, 30000);
+    return () => window.clearInterval(rotation);
+  }, []);
 
   useEffect(() => {
     const page = window.location.pathname.split('/').filter(Boolean).join('');
@@ -489,18 +497,21 @@ function App() {
       <main>
         <section className="hero hero-gallery">
           <div className="hero-photo-strip" aria-label="Galería de imágenes">
-            <figure className="hero-photo">
-              <img src="/fotos/nestor-kirchner.jpg" alt="Néstor Kirchner" />
-            </figure>
-            <figure className="hero-photo">
-              <img src="/fotos/cristina-fernandez.jpg" alt="Cristina Fernández" />
-            </figure>
-            <figure className="hero-photo">
-              <img src="/fotos/eva-peron.jpg" alt="Eva Perón" />
-            </figure>
-            <figure className="hero-photo">
-              <img src="/fotos/juan-peron.jpg" alt="Juan Domingo Perón" />
-            </figure>
+            {[
+              { src: '/fotos/nestor-kirchner.jpg', alt: 'Néstor Kirchner' },
+              { src: '/fotos/cristina-fernandez.jpg', alt: 'Cristina Fernández' },
+              { src: '/fotos/eva-peron.jpg', alt: 'Eva Perón' },
+              { src: '/fotos/juan-peron.jpg', alt: 'Juan Domingo Perón' },
+            ].slice(photoOffset).concat([
+              { src: '/fotos/nestor-kirchner.jpg', alt: 'Néstor Kirchner' },
+              { src: '/fotos/cristina-fernandez.jpg', alt: 'Cristina Fernández' },
+              { src: '/fotos/eva-peron.jpg', alt: 'Eva Perón' },
+              { src: '/fotos/juan-peron.jpg', alt: 'Juan Domingo Perón' },
+            ].slice(0, photoOffset)).map((photo) => (
+              <figure className="hero-photo" key={photo.src}>
+                <img src={photo.src} alt={photo.alt} />
+              </figure>
+            ))}
           </div>
           <div className="hero-gallery-shade" />
           <div className="hero-gallery-content">
