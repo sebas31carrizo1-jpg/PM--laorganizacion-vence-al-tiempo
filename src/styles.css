@@ -2324,3 +2324,72 @@ body[data-page="negocios"] #negocios { min-height:calc(100vh - 88px); padding-to
   .hero-gallery-shade { background:rgba(255,255,255,.58); }
   .hero-gallery-content { position:relative; }
 }
+
+
+/* PORTADA: navegación inferior para no tapar los rostros */
+.hero-gallery-content {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 32px;
+  padding: clamp(48px, 7vh, 82px) 0 34px;
+}
+.hero-gallery-title {
+  max-width: 900px;
+  margin-top: auto;
+  margin-bottom: auto;
+}
+.hero-gallery .hero-nav-cards {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: auto;
+}
+.hero-gallery .hero-nav-cards a {
+  min-height: 58px;
+  justify-content: flex-start;
+}
+.hero-gallery .hero-nav-cards a svg {
+  margin-left: auto;
+}
+@media (max-width: 760px) {
+  .hero-gallery-content {
+    min-height: calc(100svh - 76px);
+    padding: 12vh 0 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 28px;
+  }
+  .hero-gallery-title {
+    margin-top: auto;
+    margin-bottom: auto;
+  }
+  .hero-gallery .hero-nav-cards {
+    width: 100%;
+    margin-top: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .hero-gallery .hero-nav-cards a {
+    min-height: 56px;
+    padding: 12px 13px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 420px) {
+  .hero-gallery-content {
+    padding-top: 11vh;
+    padding-bottom: 24px;
+    gap: 24px;
+  }
+  .hero-gallery .hero-nav-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hero-gallery .hero-nav-cards a {
+    min-height: 52px;
+    font-size: 10px;
+  }
+}
