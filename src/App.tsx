@@ -463,7 +463,7 @@ function App() {
     <div className="site-shell">
       <header className="header">
         <div className="container header-inner">
-          <a className="brand-link" href="#" aria-label="PM, inicio">
+          <a className="brand-link" href="/" aria-label="PM, inicio">
             <Brand />
           </a>
 
