@@ -447,7 +447,7 @@ function App() {
   const [businessSearch, setBusinessSearch] = useState('');
 
   useEffect(() => {
-    const page = window.location.pathname.replace(/^\\//, '').replace(/\\/$/, '');
+    const page = window.location.pathname.split('/').filter(Boolean).join('');
     document.body.dataset.page = ['actividades', 'territorio', 'novedades', 'negocios'].includes(page) ? page : 'inicio';
     return () => { delete document.body.dataset.page; };
   }, []);
