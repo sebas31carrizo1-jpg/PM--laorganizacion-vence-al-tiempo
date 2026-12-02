@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ArrowUpRight,
   CalendarDays,
@@ -446,6 +446,12 @@ function App() {
   const [businessCategory, setBusinessCategory] = useState('Todos');
   const [businessSearch, setBusinessSearch] = useState('');
 
+  useEffect(() => {
+    const page = window.location.pathname.replace(/^\\//, '').replace(/\\/$/, '');
+    document.body.dataset.page = ['actividades', 'territorio', 'novedades', 'negocios'].includes(page) ? page : 'inicio';
+    return () => { delete document.body.dataset.page; };
+  }, []);
+
   const filteredBusinesses = neighborhoodBusinesses.filter(
     (b) =>
       (businessCategory === 'Todos' || b.category === businessCategory) &&
@@ -472,99 +478,34 @@ function App() {
       </header>
 
       <main>
-        <section className="hero">
-          <div className="hero-glow hero-glow-one" />
-          <div className="hero-glow hero-glow-two" />
-
-          <div className="container hero-layout">
-            <div className="hero-copy">
-              <div className="eyebrow light">
-                <span />
-                ORGANIZACIÓN · TERRITORIO · COMUNIDAD
-              </div>
-
-              <h1>
-                La organización
-                <br />
-                <em>vence al tiempo.</em>
-              </h1>
-
-              <p>
-                Un espacio para encontrarnos, participar y construir comunidad
-                en cada barrio de La Matanza.
-              </p>
-
-              <div className="hero-actions">
-                <button
-                  className="button button-primary"
-                  onClick={() => setModal('join')}
-                >
-                  <HeartHandshake size={18} />
-                  Sumate a colaborar
-                </button>
-
-                <button
-                  className="button button-outline"
-                  onClick={() => setModal('report')}
-                >
-                  <MessageSquareWarning size={18} />
-                  Informar un problema o pedir ayuda
-                </button>
-              </div>
-
-              <div className="hero-signature">
-                <Brand compact />
-                <span>LA MATANZA · BUENOS AIRES</span>
-              </div>
+        <section className="hero hero-gallery">
+          <div className="hero-photo-strip" aria-label="Galería de imágenes">
+            <figure className="hero-photo">
+              <img src="/fotos/nestor-kirchner.webp" alt="Néstor Kirchner" />
+            </figure>
+            <figure className="hero-photo">
+              <img src="/fotos/cristina-fernandez.jpg" alt="Cristina Fernández" />
+            </figure>
+            <figure className="hero-photo">
+              <img src="/fotos/eva-peron.jpg" alt="Eva Perón" />
+            </figure>
+            <figure className="hero-photo">
+              <img src="/fotos/juan-peron.jpg" alt="Juan Domingo Perón" />
+            </figure>
+          </div>
+          <div className="hero-gallery-shade" />
+          <div className="hero-gallery-content">
+            <div className="hero-gallery-title">
+              <span className="eyebrow light"><span /> ORGANIZACIÓN · TERRITORIO · COMUNIDAD</span>
+              <h1>LA ORGANIZACIÓN<br /><em>VENCE AL TIEMPO.</em></h1>
+              <p>Un espacio para encontrarnos, participar y construir comunidad en cada barrio de La Matanza.</p>
             </div>
-
-            <aside
-              className="hero-side"
-              aria-label="Imágenes y navegación principal"
-            >
-              <div className="hero-collage">
-                <figure className="collage-photo collage-nestor">
-                  <img
-                    src="/fotos/nestor-kirchner.webp"
-                    alt="Néstor Kirchner"
-                  />
-                  <figcaption>Néstor Kirchner</figcaption>
-                </figure>
-                <figure className="collage-photo collage-cristina">
-                  <img
-                    src="/fotos/cristina-fernandez.jpg"
-                    alt="Cristina Fernández"
-                  />
-                  <figcaption>Cristina Fernández</figcaption>
-                </figure>
-                <figure className="collage-photo collage-evita">
-                  <img src="/fotos/eva-peron.jpg" alt="Eva Perón" />
-                  <figcaption>Eva Perón</figcaption>
-                </figure>
-                <figure className="collage-photo collage-peron">
-                  <img src="/fotos/juan-peron.jpg" alt="Juan Domingo Perón" />
-                  <figcaption>Juan Domingo Perón</figcaption>
-                </figure>
-                <span className="collage-caption">
-                  MEMORIA · PRESENTE · FUTURO
-                </span>
-              </div>
-
-              <nav className="hero-nav-cards" aria-label="Secciones del sitio">
-                <a href="#actividades">
-                  <span>01</span> Actividades <ArrowUpRight size={17} />
-                </a>
-                <a href="#territorio">
-                  <span>02</span> Territorio <ArrowUpRight size={17} />
-                </a>
-                <a href="#novedades">
-                  <span>03</span> Novedades <ArrowUpRight size={17} />
-                </a>
-                <a href="#negocios">
-                  <span>04</span> Negocios de barrio <ArrowUpRight size={17} />
-                </a>
-              </nav>
-            </aside>
+            <nav className="hero-nav-cards" aria-label="Navegación principal">
+              <a href="/actividades"><span>01</span> Actividades <ArrowUpRight size={18} /></a>
+              <a href="/territorio"><span>02</span> Territorio <ArrowUpRight size={18} /></a>
+              <a href="/novedades"><span>03</span> Novedades <ArrowUpRight size={18} /></a>
+              <a href="/negocios"><span>04</span> Negocios de barrio <ArrowUpRight size={18} /></a>
+            </nav>
           </div>
         </section>
 
