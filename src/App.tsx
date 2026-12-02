@@ -351,7 +351,7 @@ function Modal({ kind, close }: { kind: ModalKind; close: () => void }) {
                     <textarea required rows={5} placeholder="Describí el problema o contanos cómo podemos ayudarte..." />
                   </label>
                 </>
-              )}}
+              )}
 
               {kind === 'join' && (
                 <label className="wide">
