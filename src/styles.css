@@ -2828,3 +2828,13 @@ body[data-page="negocios"] #negocios { min-height:calc(100vh - 88px); padding-to
 .business-hours{padding-top:10px;border-top:1px solid rgba(255,255,255,.12)}
 .business-hours svg{color:#c58a9b}
 @media(max-width:600px){.business-placeholder{height:110px!important;min-height:110px!important}.business-copy{gap:10px}.business-info-line{font-size:11px}}
+
+
+/* Acceso visible a contacto territorial desde la portada */
+.hero-help-button{display:flex;align-items:center;justify-content:center;gap:12px;width:min(100%,560px);margin:24px auto 0;padding:17px 22px;border:1px solid #a52a4d;border-radius:12px;background:linear-gradient(135deg,#a51f47,#79152f);color:#fff;font:700 15px 'DM Sans',sans-serif;box-shadow:0 12px 30px rgba(105,15,43,.18);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.hero-help-button:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(105,15,43,.25)}
+.hero-help-button svg:last-child{margin-left:auto}
+.optional-label{font-size:10px;color:#8d8589;font-weight:400}
+.modal .form-grid label{display:flex;flex-direction:column;gap:7px}
+.modal .form-grid input:required,.modal .form-grid select:required,.modal .form-grid textarea:required{border-color:#cbbcc1}
+@media(max-width:600px){.hero-help-button{font-size:13px;padding:15px 13px;gap:8px;margin-top:18px}.hero-help-button svg{width:17px;flex:0 0 17px}}
