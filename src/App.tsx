@@ -161,7 +161,7 @@ const neighborhoodBusinesses = [
 function Brand({ compact = false }: { compact?: boolean }) {
   return (
     <div className={`brand ${compact ? 'brand-compact' : ''}`}>
-      <img src="/estrella-federal.png" alt="Estrella Federal" />
+      <img src="/estrella-federal.webp" alt="Estrella Federal" />
       <div>
         <strong>PM</strong>
         <span>LA ORGANIZACIÓN VENCE AL TIEMPO</span>
@@ -481,7 +481,7 @@ function App() {
         <section className="hero hero-gallery">
           <div className="hero-photo-strip" aria-label="Galería de imágenes">
             <figure className="hero-photo">
-              <img src="/fotos/nestor-kirchner.webp" alt="Néstor Kirchner" />
+              <img src="/fotos/nestor-kirchner.jpg" alt="Néstor Kirchner" />
             </figure>
             <figure className="hero-photo">
               <img src="/fotos/cristina-fernandez.jpg" alt="Cristina Fernández" />
