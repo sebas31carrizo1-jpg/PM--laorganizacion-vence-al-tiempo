@@ -2300,3 +2300,27 @@ body[data-page="negocios"] #negocios { min-height:calc(100vh - 88px); padding-to
   .hero-gallery .hero-nav-cards { grid-template-columns:1fr; }
   .hero-photo-strip { grid-template-columns:repeat(4,25vw); }
 }
+
+
+/* Ajuste de portada para revisión visual: velo blanco translúcido */
+.hero-gallery { background:#f7f4f2; }
+.hero-gallery-shade {
+  background: linear-gradient(90deg, rgba(255,255,255,.66) 0%, rgba(255,255,255,.46) 52%, rgba(255,255,255,.34) 100%), linear-gradient(0deg, rgba(255,255,255,.22), transparent 48%);
+}
+.hero-photo img { filter: saturate(.82) contrast(.94); }
+.hero-gallery-title h1 { color:#171116; text-shadow:0 1px 14px rgba(255,255,255,.18); }
+.hero-gallery-title h1 em { color:#a51f40; }
+.hero-gallery-title p { color:#211920; }
+.hero-gallery-title .eyebrow { color:#4b2633; }
+.hero-gallery-title .eyebrow > span { background:#a51f40; }
+.hero-gallery .hero-nav-cards a {
+  color:#241820; background:rgba(255,255,255,.72); border:1px solid rgba(92,43,59,.38);
+  box-shadow:0 8px 28px rgba(43,20,29,.10); backdrop-filter:blur(12px);
+}
+.hero-gallery .hero-nav-cards a span,.hero-gallery .hero-nav-cards a svg { color:#8f1d3b; }
+.hero-gallery .hero-nav-cards a:hover { background:rgba(255,255,255,.92); border-color:#8f1d3b; }
+@media (max-width:760px) {
+  .hero-photo-strip { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(2,1fr); }
+  .hero-gallery-shade { background:rgba(255,255,255,.58); }
+  .hero-gallery-content { position:relative; }
+}
