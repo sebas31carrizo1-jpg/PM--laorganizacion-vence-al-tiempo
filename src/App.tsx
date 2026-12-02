@@ -164,7 +164,7 @@ function Brand({ compact = false }: { compact?: boolean }) {
       <img src="/estrella-federal.png" alt="Estrella Federal" />
       <div>
         <strong>PM</strong>
-        <span>LA ORGANIZACIÓN VENCE AL TIEMPO</span>
+        <span>LA MATANZA</span>
       </div>
     </div>
   );
@@ -448,7 +448,16 @@ function App() {
 
   useEffect(() => {
     const page = window.location.pathname.split('/').filter(Boolean).join('');
-    document.body.dataset.page = ['actividades', 'territorio', 'novedades', 'negocios'].includes(page) ? page : 'inicio';
+    const currentPage = ['actividades', 'territorio', 'novedades', 'negocios'].includes(page) ? page : 'inicio';
+    document.body.dataset.page = currentPage;
+    const pageTitles: Record<string, string> = {
+      inicio: 'PM · La Matanza',
+      actividades: 'Actividades · PM La Matanza',
+      territorio: 'Territorio · PM La Matanza',
+      novedades: 'Novedades · PM La Matanza',
+      negocios: 'Negocios de barrio · PM La Matanza',
+    };
+    document.title = pageTitles[currentPage];
     return () => { delete document.body.dataset.page; };
   }, []);
 
@@ -497,8 +506,9 @@ function App() {
           <div className="hero-gallery-content">
             <div className="hero-gallery-title">
               <span className="eyebrow light"><span /> ORGANIZACIÓN · TERRITORIO · COMUNIDAD</span>
-              <h1>LA ORGANIZACIÓN<br /><em>VENCE AL TIEMPO.</em></h1>
-              <p>Un espacio para encontrarnos, participar y construir comunidad en cada barrio de La Matanza.</p>
+              <h1>PM <em>· LA MATANZA</em></h1>
+              <p className="hero-tagline">LA ORGANIZACIÓN VENCE AL TIEMPO</p>
+              <p>Un espacio para encontrarnos, participar y construir comunidad en cada barrio.</p>
             </div>
             <nav className="hero-nav-cards" aria-label="Navegación principal">
               <a href="/actividades"><span>01</span> Actividades <ArrowUpRight size={18} /></a>
