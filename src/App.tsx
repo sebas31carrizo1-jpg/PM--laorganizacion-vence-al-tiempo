@@ -164,7 +164,7 @@ function Brand({ compact = false }: { compact?: boolean }) {
       <img src="/estrella-federal.png" alt="Estrella Federal" />
       <div>
         <strong>PM</strong>
-        <span>LA ORGANIZACIÓN VENCE AL TIEMPO</span>
+        <span>LA MATANZA</span>
       </div>
     </div>
   );
@@ -281,30 +281,67 @@ function Modal({ kind, close }: { kind: ModalKind; close: () => void }) {
             </p>
 
             <div className="form-grid">
-              <label>
-                Nombre y apellido
-                <input placeholder="Cómo te llamás" />
-              </label>
-
-              <label>
-                Teléfono o email
-                <input placeholder="Un medio de contacto" />
-              </label>
-
-              <label>
-                Localidad
-                <select defaultValue="">
-                  <option value="" disabled>
-                    Seleccionar localidad
-                  </option>
-                  <option>Rafael Castillo</option>
-                  <option>González Catán</option>
-                  <option>San Justo</option>
-                  <option>Isidro Casanova</option>
-                  <option>Virrey del Pino</option>
-                  <option>Otra</option>
-                </select>
-              </label>
+              {kind === 'join' ? (
+                <>
+                  <label>
+                    Nombre
+                    <input required placeholder="Tu nombre" autoComplete="given-name" />
+                  </label>
+                  <label>
+                    Apellido
+                    <input required placeholder="Tu apellido" autoComplete="family-name" />
+                  </label>
+                  <label>
+                    Teléfono
+                    <input required type="tel" placeholder="Tu número de teléfono" autoComplete="tel" />
+                  </label>
+                  <label>
+                    Localidad
+                    <select required defaultValue="">
+                      <option value="" disabled>Seleccionar localidad</option>
+                      <option>20 de Junio</option>
+                      <option>Aldo Bonzi</option>
+                      <option>Ciudad Evita</option>
+                      <option>González Catán</option>
+                      <option>Gregorio de Laferrere</option>
+                      <option>Isidro Casanova</option>
+                      <option>La Tablada</option>
+                      <option>Lomas del Mirador</option>
+                      <option>Rafael Castillo</option>
+                      <option>Ramos Mejía</option>
+                      <option>San Justo</option>
+                      <option>Tapiales</option>
+                      <option>Villa Madero</option>
+                      <option>Villa Luzuriaga</option>
+                      <option>Virrey del Pino</option>
+                      <option>Otra</option>
+                    </select>
+                  </label>
+                </>
+              ) : (
+                <>
+                  <label>
+                    Nombre y apellido
+                    <input required placeholder="Cómo te llamás" />
+                  </label>
+                  <label>
+                    Teléfono o email
+                    <input required placeholder="Un medio de contacto" />
+                  </label>
+                  <label>
+                    Localidad
+                    <select defaultValue="" required>
+                      <option value="" disabled>Seleccionar localidad</option>
+                      <option>Rafael Castillo</option>
+                      <option>González Catán</option>
+                      <option>San Justo</option>
+                      <option>Isidro Casanova</option>
+                      <option>Virrey del Pino</option>
+                      <option>Otra</option>
+                    </select>
+                  </label>
+                </>
+              )}
 
               {kind === 'report' && (
                 <>
@@ -445,10 +482,27 @@ function App() {
   const [modal, setModal] = useState<ModalKind>(null);
   const [businessCategory, setBusinessCategory] = useState('Todos');
   const [businessSearch, setBusinessSearch] = useState('');
+  const [photoOffset, setPhotoOffset] = useState(0);
+
+  useEffect(() => {
+    const rotation = window.setInterval(() => {
+      setPhotoOffset((current) => (current + 1) % 4);
+    }, 30000);
+    return () => window.clearInterval(rotation);
+  }, []);
 
   useEffect(() => {
     const page = window.location.pathname.split('/').filter(Boolean).join('');
-    document.body.dataset.page = ['actividades', 'territorio', 'novedades', 'negocios'].includes(page) ? page : 'inicio';
+    const currentPage = ['actividades', 'territorio', 'novedades', 'negocios'].includes(page) ? page : 'inicio';
+    document.body.dataset.page = currentPage;
+    const pageTitles: Record<string, string> = {
+      inicio: 'PM · La Matanza',
+      actividades: 'Actividades · PM La Matanza',
+      territorio: 'Territorio · PM La Matanza',
+      novedades: 'Novedades · PM La Matanza',
+      negocios: 'Negocios de barrio · PM La Matanza',
+    };
+    document.title = pageTitles[currentPage];
     return () => { delete document.body.dataset.page; };
   }, []);
 
@@ -467,38 +521,51 @@ function App() {
             <Brand />
           </a>
 
-          <button
-            className="button button-login header-login"
-            onClick={() => setModal('login')}
-          >
-            <LockKeyhole size={16} />
-            Ingreso
-          </button>
+          <div className="header-actions">
+            <button
+              className="button button-collaborate"
+              onClick={() => setModal('join')}
+            >
+              Quiero colaborar
+              <ArrowUpRight size={16} />
+            </button>
+            <button
+              className="button button-login header-login"
+              onClick={() => setModal('login')}
+            >
+              <LockKeyhole size={16} />
+              Ingreso
+            </button>
+          </div>
         </div>
       </header>
 
       <main>
         <section className="hero hero-gallery">
           <div className="hero-photo-strip" aria-label="Galería de imágenes">
-            <figure className="hero-photo">
-              <img src="/fotos/nestor-kirchner.webp" alt="Néstor Kirchner" />
-            </figure>
-            <figure className="hero-photo">
-              <img src="/fotos/cristina-fernandez.jpg" alt="Cristina Fernández" />
-            </figure>
-            <figure className="hero-photo">
-              <img src="/fotos/eva-peron.jpg" alt="Eva Perón" />
-            </figure>
-            <figure className="hero-photo">
-              <img src="/fotos/juan-peron.jpg" alt="Juan Domingo Perón" />
-            </figure>
+            {[
+              { src: '/fotos/nestor-kirchner.jpg', alt: 'Néstor Kirchner' },
+              { src: '/fotos/cristina-fernandez.jpg', alt: 'Cristina Fernández' },
+              { src: '/fotos/eva-peron.jpg', alt: 'Eva Perón' },
+              { src: '/fotos/juan-peron.jpg', alt: 'Juan Domingo Perón' },
+            ].slice(photoOffset).concat([
+              { src: '/fotos/nestor-kirchner.jpg', alt: 'Néstor Kirchner' },
+              { src: '/fotos/cristina-fernandez.jpg', alt: 'Cristina Fernández' },
+              { src: '/fotos/eva-peron.jpg', alt: 'Eva Perón' },
+              { src: '/fotos/juan-peron.jpg', alt: 'Juan Domingo Perón' },
+            ].slice(0, photoOffset)).map((photo) => (
+              <figure className="hero-photo" key={photo.src}>
+                <img src={photo.src} alt={photo.alt} />
+              </figure>
+            ))}
           </div>
           <div className="hero-gallery-shade" />
           <div className="hero-gallery-content">
             <div className="hero-gallery-title">
               <span className="eyebrow light"><span /> ORGANIZACIÓN · TERRITORIO · COMUNIDAD</span>
-              <h1>LA ORGANIZACIÓN<br /><em>VENCE AL TIEMPO.</em></h1>
-              <p>Un espacio para encontrarnos, participar y construir comunidad en cada barrio de La Matanza.</p>
+              <h1>PM <em>· LA MATANZA</em></h1>
+              <p className="hero-tagline">LA ORGANIZACIÓN VENCE AL TIEMPO</p>
+              <p>Un espacio para encontrarnos, participar y construir comunidad en cada barrio.</p>
             </div>
             <nav className="hero-nav-cards" aria-label="Navegación principal">
               <a href="/actividades"><span>01</span> Actividades <ArrowUpRight size={18} /></a>
