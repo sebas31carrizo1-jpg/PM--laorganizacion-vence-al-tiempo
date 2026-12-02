@@ -185,7 +185,7 @@ function Modal({ kind, close }: { kind: ModalKind; close: () => void }) {
     kind === 'join'
       ? 'Sumate a colaborar'
       : kind === 'report'
-      ? 'Informar un problema o pedir ayuda'
+      ? 'Necesito ayuda / comunicarme'
       : kind === 'login'
       ? 'Ingreso a la plataforma'
       : 'Información y novedades';
@@ -275,7 +275,7 @@ function Modal({ kind, close }: { kind: ModalKind; close: () => void }) {
             <p className="muted">
               {kind === 'join'
                 ? 'Dejanos tus datos para conocer tu interés y coordinar cómo podés colaborar.'
-                : 'Contanos qué sucede. La solicitud será recibida por administración general para su evaluación y derivación.'}
+                : 'Completá tus datos y contanos qué está pasando. El equipo de administración recibirá tu mensaje para orientarte y, si corresponde, derivarlo al responsable territorial.'}
             </p>
 
             <div className="form-grid">
@@ -318,56 +318,40 @@ function Modal({ kind, close }: { kind: ModalKind; close: () => void }) {
                 </>
               ) : (
                 <>
-                  <label>
-                    Nombre y apellido
-                    <input required placeholder="Cómo te llamás" />
-                  </label>
-                  <label>
-                    Teléfono o email
-                    <input required placeholder="Un medio de contacto" />
-                  </label>
+                  <label>Nombre<input required placeholder="Tu nombre" autoComplete="given-name" /></label>
+                  <label>Apellido<input required placeholder="Tu apellido" autoComplete="family-name" /></label>
+                  <label>Teléfono<input required type="tel" placeholder="Tu número de teléfono" autoComplete="tel" /></label>
+                  <label>Email <span className="optional-label">(opcional)</span><input type="email" placeholder="nombre@correo.com" autoComplete="email" /></label>
+                  <label>DNI <span className="optional-label">(opcional)</span><input inputMode="numeric" placeholder="Tu DNI" /></label>
                   <label>
                     Localidad
                     <select defaultValue="" required>
                       <option value="" disabled>Seleccionar localidad</option>
-                      <option>Rafael Castillo</option>
-                      <option>González Catán</option>
-                      <option>San Justo</option>
-                      <option>Isidro Casanova</option>
-                      <option>Virrey del Pino</option>
-                      <option>Otra</option>
+                      <option>20 de Junio</option><option>Aldo Bonzi</option><option>Ciudad Evita</option><option>González Catán</option><option>Gregorio de Laferrere</option><option>Isidro Casanova</option><option>La Tablada</option><option>Lomas del Mirador</option><option>Rafael Castillo</option><option>Ramos Mejía</option><option>San Justo</option><option>Tapiales</option><option>Villa Madero</option><option>Villa Luzuriaga</option><option>Virrey del Pino</option><option>Otra</option>
                     </select>
                   </label>
+                  <label className="wide">Dirección<input required placeholder="Calle, altura, barrio o referencia" autoComplete="street-address" /></label>
                 </>
               )}
 
               {kind === 'report' && (
                 <>
-                  <label>
-                    Tipo de solicitud
-                    <select>
-                      <option>Problemática barrial</option>
-                      <option>Trámite / orientación</option>
-                      <option>Infraestructura y urbanización</option>
-                      <option>Solicitud de ayuda</option>
+                  <label className="wide">
+                    ¿Con qué necesitás ayuda?
+                    <select required defaultValue="Problemática en mi barrio">
+                      <option>Problemática en mi barrio</option>
+                      <option>Necesito orientación o acompañamiento</option>
+                      <option>Quiero comunicarme con el equipo territorial</option>
+                      <option>Quiero acercar una propuesta para mi barrio</option>
                       <option>Otra consulta</option>
                     </select>
                   </label>
-
-                  <label className="wide">
-                    ¿Dónde sucede?
-                    <input placeholder="Barrio, calle o referencia (opcional)" />
-                  </label>
-
                   <label className="wide">
                     Contanos qué sucede
-                    <textarea
-                      rows={4}
-                      placeholder="Describí brevemente la situación..."
-                    />
+                    <textarea required rows={5} placeholder="Describí el problema o contanos cómo podemos ayudarte..." />
                   </label>
                 </>
-              )}
+              )}}
 
               {kind === 'join' && (
                 <label className="wide">
@@ -650,6 +634,11 @@ function App() {
               <a href="/novedades"><span>03</span> Novedades <ArrowUpRight size={18} /></a>
               <a href="/negocios"><span>04</span> Negocios de barrio <ArrowUpRight size={18} /></a>
             </nav>
+            <button className="hero-help-button" onClick={() => setModal('report')}>
+              <MessageSquareWarning size={19} />
+              Necesito ayuda / comunicarme con alguien
+              <ArrowUpRight size={18} />
+            </button>
           </div>
         </section>
 
