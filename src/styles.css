@@ -2588,3 +2588,41 @@ body[data-page="negocios"] #negocios { min-height:calc(100vh - 88px); padding-to
     transition: none;
   }
 }
+
+
+/* Header actions: colaboración destacada junto al ingreso */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.button-collaborate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 19px;
+  color: #fff;
+  background: linear-gradient(135deg, #a51f40, #74152e);
+  border: 1px solid rgba(230,145,164,.42);
+  box-shadow: 0 8px 22px rgba(116,21,46,.22);
+}
+.button-collaborate:hover {
+  background: #b52a4d;
+  transform: translateY(-1px);
+}
+@media (max-width: 520px) {
+  .header-inner { gap: 8px; }
+  .header-actions { gap: 7px; }
+  .button-collaborate {
+    padding: 10px 11px;
+    gap: 5px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .header-login {
+    padding: 10px 11px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+}
