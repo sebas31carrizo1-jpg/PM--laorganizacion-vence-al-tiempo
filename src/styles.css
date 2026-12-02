@@ -2186,3 +2186,117 @@ body {
     font-size: 8px;
   }
 }
+
+
+/* PORTADA: cuatro fotografías verticales, título superpuesto y menú lateral */
+.hero-gallery {
+  min-height: calc(100vh - 88px);
+  padding: 0;
+  display: block;
+  position: relative;
+  overflow: hidden;
+  background: #09090b;
+}
+.hero-photo-strip {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.hero-photo {
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #21151b;
+  border-right: 2px solid rgba(255,255,255,.08);
+}
+.hero-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  filter: grayscale(18%) saturate(.78);
+}
+.hero-gallery-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,rgba(5,5,7,.86) 0%,rgba(5,5,7,.58) 48%,rgba(5,5,7,.35) 100%),linear-gradient(0deg,rgba(5,5,7,.48),transparent 45%);
+}
+.hero-gallery-content {
+  position: relative;
+  z-index: 2;
+  min-height: calc(100vh - 88px);
+  width: min(1280px,calc(100% - 64px));
+  margin: auto;
+  padding: 8vh 0;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(250px,340px);
+  align-items: center;
+  gap: clamp(28px,5vw,80px);
+}
+.hero-gallery-title h1 {
+  color: #fff;
+  font: 800 clamp(42px,6.4vw,86px)/.98 Manrope,sans-serif;
+  letter-spacing: -.055em;
+  margin: 28px 0 20px;
+  text-transform: uppercase;
+}
+.hero-gallery-title h1 em { color:#d04d70; font-style:normal; }
+.hero-gallery-title p {
+  color: rgba(255,255,255,.9);
+  max-width: 520px;
+  line-height: 1.8;
+  font-size: 15px;
+}
+.hero-gallery .hero-nav-cards { margin:0; gap:12px; }
+.hero-gallery .hero-nav-cards a {
+  min-height: 58px;
+  padding: 16px 18px;
+  background: rgba(255,255,255,.13);
+  border: 1px solid rgba(255,255,255,.75);
+  border-left: 1px solid rgba(255,255,255,.75);
+  color: #fff;
+  backdrop-filter: blur(12px);
+  font-size: 13px;
+}
+.hero-gallery .hero-nav-cards a span,
+.hero-gallery .hero-nav-cards a svg { color:#fff; }
+.hero-gallery .hero-nav-cards a:hover {
+  background: rgba(255,255,255,.28);
+  border-color:#fff;
+  transform: translateX(5px);
+}
+/* Los enlaces abren rutas independientes y muestran solo su página */
+body[data-page="actividades"] .hero,
+body[data-page="territorio"] .hero,
+body[data-page="novedades"] .hero,
+body[data-page="negocios"] .hero { display:none; }
+body[data-page="actividades"] main > section:not(#actividades),
+body[data-page="territorio"] main > section:not(#territorio),
+body[data-page="novedades"] main > section:not(#novedades),
+body[data-page="negocios"] main > section:not(#negocios) { display:none; }
+body[data-page="actividades"] #actividades,
+body[data-page="territorio"] #territorio,
+body[data-page="novedades"] #novedades,
+body[data-page="negocios"] #negocios { min-height:calc(100vh - 88px); padding-top:64px; }
+
+@media (max-width:760px) {
+  .hero-gallery,.hero-gallery-content { min-height:calc(100svh - 76px); }
+  .hero-gallery-content {
+    width:calc(100% - 36px);
+    padding:50px 0;
+    grid-template-columns:1fr;
+    align-content:center;
+    gap:36px;
+  }
+  .hero-photo img { object-position:center; }
+  .hero-gallery-title h1 { font-size:clamp(40px,11vw,64px); }
+  .hero-gallery .hero-nav-cards { grid-template-columns:1fr 1fr; }
+  .hero-gallery .hero-nav-cards a { min-height:54px; font-size:11px; padding:12px; }
+}
+@media (max-width:420px) {
+  .hero-gallery .hero-nav-cards { grid-template-columns:1fr; }
+  .hero-photo-strip { grid-template-columns:repeat(4,25vw); }
+}
