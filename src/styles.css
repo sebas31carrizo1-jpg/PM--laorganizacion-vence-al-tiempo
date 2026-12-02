@@ -2307,7 +2307,7 @@ body[data-page="negocios"] #negocios { min-height:calc(100vh - 88px); padding-to
 .hero-gallery-shade {
   background: linear-gradient(90deg, rgba(255,255,255,.66) 0%, rgba(255,255,255,.46) 52%, rgba(255,255,255,.34) 100%), linear-gradient(0deg, rgba(255,255,255,.22), transparent 48%);
 }
-.hero-photo img { filter: saturate(.82) contrast(.94); }
+.hero-photo img { filter: saturate(1.28) contrast(1.06) brightness(1.02); transition: filter .8s ease, opacity .8s ease; }
 .hero-gallery-title h1 { color:#171116; text-shadow:0 1px 14px rgba(255,255,255,.18); }
 .hero-gallery-title h1 em { color:#a51f40; }
 .hero-gallery-title p { color:#211920; }
